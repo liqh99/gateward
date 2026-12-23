@@ -1,0 +1,39 @@
+tick_sec: 5
+
+policy:
+  danger:
+    paths:
+      - '^/\.env'
+      - "^/wp-admin"
+      - "^/phpmyadmin"
+      - "/actuator(?:/|$)"
+    win_sec: 60
+    ban_hits: 4
+    step_ban_sec: 30
+    max_ban_sec: 604800
+    hit_reset_sec: 3600
+    ban_reset_sec: 86400
+
+  auth:
+    statuses: [401]
+    win_sec: 60
+    ban_hits: 3
+    ban_sec: 120
+    hit_reset_sec: 1800
+    ban_reset_sec: 7200
+
+  noise:
+    statuses: [404, 400]
+    win_sec: 60
+    ban_hits: 11
+    ban_sec: 120
+    hit_reset_sec: 1800
+    ban_reset_sec: 7200
+
+block:
+  ip_set_v4: "fail2ban_v4"
+  ip_set_v6: "fail2ban_v6"
+
+log_files:
+  - path: "/var/log/nginx/access.log"
+    line_re: '^(?P<ip>[0-9a-fA-F:.]+) \S+ \S+ \[[^\]]+\] "\S+ (?P<path>\S+) [^"]+" (?P<status>\d{3}) '
